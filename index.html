@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unlock My Heart ❤️</title>
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#0f0c29,#302b63,#24243e);
+  font-family:sans-serif;
+  color:white;
+}
+.card{
+  background:rgba(255,255,255,0.15);
+  padding:40px;
+  border-radius:20px;
+  backdrop-filter:blur(20px);
+  text-align:center;
+}
+input{
+  padding:12px;
+  border:none;
+  border-radius:12px;
+  width:220px;
+  text-align:center;
+}
+button{
+  margin-top:15px;
+  padding:10px 25px;
+  border:none;
+  border-radius:20px;
+  cursor:pointer;
+}
+.error{color:#ff9a9a;margin-top:10px;}
+</style>
+</head>
+<body>
+
+<div class="card">
+  <h2>🔐 Enter Our Secret Date</h2>
+  <input id="pass" type="text" placeholder="DD-MM-YYYY">
+  <br>
+  <button onclick="unlock()">Unlock 💖</button>
+  <div id="error" class="error"></div>
+</div>
+
+<script>
+const correctPassword = "06-03-2025"; // 👈 CHANGE TO YOUR DATE
+
+function unlock(){
+  const val = document.getElementById("pass").value.trim();
+  if(val === correctPassword){
+    window.location.href = "home.html";
+  } else {
+    document.getElementById("error").innerText = "Wrong date 😢 Try again ❤️";
+  }
+}
+</script>
+
+</body>
+</html>

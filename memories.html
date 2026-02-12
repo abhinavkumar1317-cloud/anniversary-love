@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Memories ❤️</title>
+
+<style>
+body{
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  background:black;
+  color:white;
+}
+
+.header{
+  text-align:center;
+  padding:20px;
+  font-size:1.6rem;
+}
+
+.timeline{
+  padding:10px 20px 80px;
+}
+
+.memory{
+  margin-bottom:30px;
+  background:#111;
+  border-radius:20px;
+  overflow:hidden;
+  box-shadow:0 0 25px rgba(255,255,255,0.1);
+  transform:translateY(40px);
+  opacity:0;
+  transition:0.8s ease;
+}
+
+.memory.show{
+  transform:translateY(0);
+  opacity:1;
+}
+
+.memory img{
+  width:100%;
+  display:block;
+}
+
+.caption{
+  padding:15px;
+  font-size:0.95rem;
+  line-height:1.4;
+}
+
+.date{
+  font-size:0.8rem;
+  opacity:0.6;
+  margin-top:6px;
+}
+
+.back{
+  position:fixed;
+  bottom:20px;
+  left:50%;
+  transform:translateX(-50%);
+  padding:10px 25px;
+  border:none;
+  border-radius:30px;
+  background:#333;
+  color:white;
+}
+</style>
+</head>
+<body>
+
+<div class="header">📸 Our Beautiful Journey</div>
+
+<div class="timeline">
+
+  <div class="memory">
+    <img src="photo1.jpg">
+    <div class="caption">
+      The day we first met — my life changed forever ❤️
+      <div class="date">14 Feb 2023</div>
+    </div>
+  </div>
+
+  <div class="memory">
+    <img src="photo2.jpg">
+    <div class="caption">
+      Our first trip together — endless laughs and dreams ✈️✨
+      <div class="date">12 Jun 2023</div>
+    </div>
+  </div>
+
+  <div class="memory">
+    <img src="photo3.jpg">
+    <div class="caption">
+      Every moment with you feels like home 🏡💖
+      <div class="date">Forever</div>
+    </div>
+  </div>
+
+</div>
+
+<button class="back" onclick="location.href='home.html'">⬅ Back</button>
+
+<script>
+const memories = document.querySelectorAll(".memory");
+
+function reveal(){
+  const trigger = window.innerHeight * 0.85;
+  memories.forEach(mem=>{
+    const top = mem.getBoundingClientRect().top;
+    if(top < trigger){
+      mem.classList.add("show");
+    }
+  });
+}
+
+window.addEventListener("scroll",reveal);
+reveal();
+</script>
+
+</body>
+</html>

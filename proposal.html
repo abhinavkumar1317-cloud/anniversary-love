@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Forever ❤️</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body,html{height:100%;overflow:hidden;color:white;background:black;}
+
+video.bg{
+  position:fixed;
+  top:0;left:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  z-index:-2;
+}
+
+.overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.5);
+  z-index:-1;
+}
+
+/* Ring box */
+.box{
+  width:140px;
+  height:100px;
+  background:linear-gradient(145deg,#7a0019,#ff4d6d);
+  border-radius:10px 10px 20px 20px;
+  position:relative;
+  margin-bottom:20px;
+  cursor:pointer;
+  box-shadow:0 0 25px rgba(255,77,109,0.6);
+}
+.lid{
+  width:140px;
+  height:60px;
+  background:linear-gradient(145deg,#ff7a8a,#ff4d6d);
+  border-radius:10px 10px 0 0;
+  position:absolute;
+  top:-60px;
+  left:0;
+  transform-origin:bottom;
+  transition:0.8s ease;
+}
+.box.open .lid{transform:rotateX(140deg);}
+.ring{
+  font-size:60px;
+  opacity:0;
+  transform:translateY(20px);
+  transition:0.8s ease;
+}
+.box.open .ring{
+  opacity:1;
+  transform:translateY(-10px);
+}
+
+/* Buttons */
+.center{
+  position:relative;
+  z-index:5;
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+}
+h1{font-size:2rem;margin-bottom:20px;}
+.buttons{display:flex;gap:20px;}
+button{
+  padding:12px 30px;
+  border:none;
+  border-radius:30px;
+  font-size:1rem;
+  cursor:pointer;
+}
+.yes{background:#ff4d6d;color:white;}
+.no{background:#444;color:white;position:relative;}
+
+/* Popup base */
+.popup{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.75);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  z-index:20;
+}
+
+/* Slideshow popup */
+.popup-card{
+  background:rgba(255,255,255,0.15);
+  backdrop-filter:blur(20px);
+  padding:20px;
+  border-radius:25px;
+  width:90%;
+  max-width:360px;
+  animation:pop 0.7s ease forwards;
+  box-shadow:0 0 40px rgba(255,255,255,0.4);
+  text-align:center;
+}
+.popup-card img{
+  width:100%;
+  border-radius:15px;
+  margin:10px 0;
+  height:220px;
+  object-fit:cover;
+}
+@keyframes pop{
+  from{transform:scale(0);}
+  to{transform:scale(1);}
+}
+.close-btn{
+  margin-top:12px;
+  padding:10px 22px;
+  border:none;
+  border-radius:20px;
+  background:#ff4d6d;
+  color:white;
+  cursor:pointer;
+}
+
+/* Fireworks */
+.firework{
+  position:fixed;
+  width:6px;
+  height:6px;
+  background:white;
+  border-radius:50%;
+  animation:boom 1s ease-out forwards;
+}
+@keyframes boom{
+  to{
+    transform:translate(var(--x),var(--y)) scale(0);
+    opacity:0;
+  }
+}
+
+/* Chat UI */
+.chat{
+  position:fixed;
+  inset:0;
+  background:linear-gradient(#0f1c16,#000);
+  z-index:30;
+  display:flex;
+  flex-direction:column;
+}
+.chat-header{
+  background:#075e54;
+  padding:15px;
+  text-align:center;
+  font-weight:bold;
+}
+.chat-body{
+  flex:1;
+  padding:15px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  overflow-y:auto;
+}
+.msg{
+  max-width:75%;
+  padding:10px 14px;
+  border-radius:16px;
+  font-size:0.95rem;
+  line-height:1.4;
+  animation:slideIn 0.5s ease forwards;
+}
+.me{
+  align-self:flex-end;
+  background:#dcf8c6;
+  color:black;
+  border-bottom-right-radius:4px;
+}
+.her{
+  align-self:flex-start;
+  background:#222;
+  color:white;
+  border-bottom-left-radius:4px;
+}
+@keyframes slideIn{
+  from{transform:translateY(10px);opacity:0;}
+  to{transform:translateY(0);opacity:1;}
+}
+.chat-footer{
+  padding:10px;
+  text-align:center;
+  background:#111;
+}
+.chat-footer button{
+  padding:10px 20px;
+  border:none;
+  border-radius:20px;
+  background:#ff4d6d;
+  color:white;
+  cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+<!-- Video Background -->
+<video class="bg" autoplay muted loop playsinline>
+  <source src="video.mp4" type="video/mp4">
+</video>
+<div class="overlay"></div>
+
+<!-- Music -->
+<audio id="loveMusic" src="music.mp3"></audio>
+
+<div class="center">
+  <!-- Ring Box -->
+  <div class="box" id="box" onclick="openBox()">
+    <div class="lid"></div>
+    <div class="ring">💍</div>
+  </div>
+
+  <h1>Will you be mine forever? ❤️</h1>
+
+  <div class="buttons">
+    <button class="yes" onclick="sayYes()">YES 💖</button>
+    <button class="no" id="noBtn">NO 😢</button>
+  </div>
+</div>
+
+<script>
+const noBtn=document.getElementById("noBtn");
+noBtn.addEventListener("mouseover",()=>{
+  noBtn.style.position="absolute";
+  noBtn.style.left=Math.random()*70+"vw";
+  noBtn.style.top=Math.random()*70+"vh";
+});
+
+function openBox(){
+  document.getElementById("box").classList.add("open");
+}
+
+function sayYes(){
+  playMusic();
+  fireworks();
+  showSlideshow();
+}
+
+/* MUSIC */
+function playMusic(){
+  const music=document.getElementById("loveMusic");
+  music.volume=0;
+  music.play();
+  let v=0;
+  const fade=setInterval(()=>{
+    if(v<0.8){v+=0.05;music.volume=v;}
+    else clearInterval(fade);
+  },200);
+}
+
+/* FIREWORKS */
+function fireworks(){
+  for(let i=0;i<140;i++){
+    const f=document.createElement("div");
+    f.className="firework";
+    f.style.left="50vw";
+    f.style.top="50vh";
+    f.style.setProperty("--x",(Math.random()*500-250)+"px");
+    f.style.setProperty("--y",(Math.random()*500-250)+"px");
+    f.style.background=`hsl(${Math.random()*360},100%,70%)`;
+    document.body.appendChild(f);
+    setTimeout(()=>f.remove(),1000);
+  }
+}
+
+/* SLIDESHOW */
+const photos=["photo7.jpg","photo8.jpg","photo9.jpg"];
+let slideIndex=0;
+
+function showSlideshow(){
+  const popup=document.createElement("div");
+  popup.className="popup";
+  popup.innerHTML=`
+    <div class="popup-card">
+      <h2>💖 You Said YES 💖</h2>
+      <img id="slideImg" src="${photos[0]}">
+      <p>
+        My love, every heartbeat of mine whispers your name.  
+        One year down… forever to go.  
+        Happy 1st Anniversary, my wife ❤️✨
+      </p>
+      <button class="close-btn" onclick="closeSlideshow()">Continue 💬</button>
+    </div>
+  `;
+  document.body.appendChild(popup);
+
+  setInterval(()=>{
+    slideIndex=(slideIndex+1)%photos.length;
+    document.getElementById("slideImg").src=photos[slideIndex];
+  },2000);
+}
+
+function closeSlideshow(){
+  document.querySelector(".popup").remove();
+  startChat();
+}
+
+/* CHAT */
+function startChat(){
+  const chat=document.createElement("div");
+  chat.className="chat";
+  chat.innerHTML=`
+    <div class="chat-header">❤️ My Love</div>
+    <div class="chat-body" id="chatBody"></div>
+    <div class="chat-footer">
+      <button onclick="addNextMessage()">Next 💌</button>
+    </div>
+  `;
+  document.body.appendChild(chat);
+  addNextMessage();
+}
+
+const messages=[
+  {from:"me",text:"Hey love ❤️"},
+  {from:"me",text:"Do you know what today means to me? 🥹"},
+  {from:"me",text:"It means one year of loving my favorite person in the world 💍"},
+  {from:"me",text:"Thank you for choosing me… every single day 💖"},
+  {from:"me",text:"I promise to love you louder, deeper, and forever 😘"},
+  {from:"her",text:"Always yours ❤️"},
+  {from:"me",text:"Happy 1st Anniversary, my wife, my cute ,my darling, my babu , my janu 💕"}
+];
+
+let chatIndex=0;
+function addNextMessage(){
+  if(chatIndex>=messages.length) return;
+  const msg=messages[chatIndex++];
+  const div=document.createElement("div");
+  div.className=`msg ${msg.from}`;
+  div.innerText=msg.text;
+  document.getElementById("chatBody").appendChild(div);
+  document.getElementById("chatBody").scrollTop=9999;
+}
+</script>
+
+</body>
+</html>

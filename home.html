@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Wife ❤️</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body,html{height:100%;overflow:hidden;background:black;color:white;}
+
+video{
+  position:fixed;
+  top:0;left:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  z-index:-1;
+}
+
+.overlay{
+  height:100%;
+  background:rgba(0,0,0,0.45);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:20px;
+}
+
+h1{font-size:2.4rem;margin-bottom:10px;}
+p{margin-bottom:18px;font-size:1.1rem;}
+
+.btn{
+  padding:14px 32px;
+  border:none;
+  border-radius:40px;
+  background:rgba(255,255,255,0.3);
+  color:white;
+  backdrop-filter:blur(10px);
+  cursor:pointer;
+  font-size:1rem;
+  margin:8px;
+  box-shadow:0 0 20px rgba(255,255,255,0.4);
+  animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+  0%,100%{transform:scale(1);}
+  50%{transform:scale(1.08);}
+}
+
+/* Envelope */
+.envelope{
+  position:fixed;
+  bottom:-120px;
+  font-size:80px;
+  animation:rise 1.5s ease forwards;
+  cursor:pointer;
+  z-index:5;
+}
+
+@keyframes rise{
+  to{bottom:120px;}
+}
+
+/* Card */
+.card{
+  position:fixed;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%) scale(0);
+  background:rgba(255,255,255,0.15);
+  backdrop-filter:blur(20px);
+  padding:25px;
+  border-radius:25px;
+  width:85%;
+  max-width:340px;
+  text-align:center;
+  box-shadow:0 0 40px rgba(255,255,255,0.4);
+  animation:pop 0.7s ease forwards;
+  z-index:10;
+}
+
+@keyframes pop{
+  to{transform:translate(-50%,-50%) scale(1);}
+}
+
+.photos{
+  display:flex;
+  gap:10px;
+  overflow-x:auto;
+  margin:15px 0;
+}
+
+.photos img{
+  width:120px;
+  height:160px;
+  object-fit:cover;
+  border-radius:15px;
+  flex-shrink:0;
+  animation:slideIn 1s ease forwards;
+}
+
+@keyframes slideIn{
+  from{transform:translateX(50px);opacity:0;}
+  to{transform:translateX(0);opacity:1;}
+}
+
+.nav{
+  position:fixed;
+  bottom:20px;
+  display:flex;
+  gap:12px;
+}
+</style>
+</head>
+<body>
+
+<video autoplay muted loop playsinline>
+  <source src="video.mp4" type="video/mp4">
+</video>
+
+<audio id="bgMusic" src="music.mp3" loop></audio>
+
+<div class="overlay">
+  <h1>Hi My Love ❤️</h1>
+  <p>Tap below… something special is waiting 💌</p>
+  <button class="btn" onclick="showEnvelope()">Tap for Magic ✨</button>
+</div>
+
+<div class="nav">
+  <button class="btn" onclick="location.href='memories.html'">📸 Memories</button>
+  <button class="btn" onclick="location.href='proposal.html'">💍 Proposal</button>
+</div>
+
+<script>
+function showEnvelope(){
+  startMusic();
+
+  const env=document.createElement("div");
+  env.className="envelope";
+  env.innerHTML="💌";
+  env.style.left="50%";
+  env.style.transform="translateX(-50%)";
+  env.onclick=()=>openLetter();
+  document.body.appendChild(env);
+}
+
+function startMusic(){
+  const music=document.getElementById("bgMusic");
+  music.volume=0;
+  music.play();
+  let v=0;
+  const fade=setInterval(()=>{
+    if(v<0.8){v+=0.05;music.volume=v;}
+    else clearInterval(fade);
+  },200);
+}
+
+function openLetter(){
+  document.querySelector(".envelope")?.remove();
+
+  const card=document.createElement("div");
+  card.className="card";
+  card.innerHTML=`
+    <h2>💖 Happy 1st Anniversary 💖</h2>
+    <p style="margin-top:6px;">My Love, My Wife ❤️</p>
+
+    <div class="photos">
+      <img src="photo4.jpg">
+      <img src="photo5.jpg">
+      <img src="photo6.jpg">
+    </div>
+
+    <p>
+      One year of loving you, laughing with you, and growing with you —
+      and I still choose you every single day.  
+      You are my today, my tomorrow, my forever. 💍✨
+    </p>
+
+    <div style="margin-top:10px;font-size:0.8rem;opacity:0.7;">Tap anywhere to close 💕</div>
+  `;
+  card.onclick=()=>card.remove();
+  document.body.appendChild(card);
+}
+</script>
+
+</body>
+</html>
